@@ -117,16 +117,16 @@ return [
         'intro' => 'For companies that sell, install and support HibraOS.',
         'groups' => [
             ['heading' => 'Find a partner', 'links' => [
-                ['title' => 'Partner Locator', 'note' => 'A partner near you', 'icon' => 'map'],
+                ['title' => 'Partner Locator', 'note' => 'A partner near you', 'icon' => 'map', 'href' => '/partner/locator'],
             ]],
             ['heading' => 'Become a partner', 'links' => [
-                ['title' => 'Partner Program', 'note' => 'Levels, benefits and requirements', 'icon' => 'handshake'],
+                ['title' => 'Partner Program', 'note' => 'Levels, benefits and requirements', 'icon' => 'handshake', 'href' => '/partner/program'],
                 ['title' => 'Partner Application', 'note' => 'Apply to become a partner', 'icon' => 'notes', 'href' => '/partner/apply'],
             ]],
             ['heading' => 'Partners', 'links' => [
-                ['title' => 'Partner Login', 'note' => 'Orders, licences and support', 'icon' => 'key'],
-                ['title' => 'Marketing Kit', 'note' => 'Logos, presentations and templates', 'icon' => 'puzzle'],
-                ['title' => 'Training', 'note' => 'Courses for installers', 'icon' => 'cap'],
+                ['title' => 'Partner Login', 'note' => 'Orders, licences and support', 'icon' => 'key', 'href' => env('PORTAL_LOGIN_URL', 'https://portal.hibra.org/sign-in')],
+                ['title' => 'Marketing Kit', 'note' => 'Logos, presentations and templates', 'icon' => 'puzzle', 'href' => '/partner/kit'],
+                ['title' => 'Training', 'note' => 'Courses for installers', 'icon' => 'cap', 'href' => '/partner/training'],
             ]],
         ],
     ],

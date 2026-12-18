@@ -11,13 +11,7 @@
 @endphp
 @php
     $sales = config('site.emails.sales');
-    $gets = [
-        ['login', 'Partner login', 'See your customers, their firewalls and their licences in one place.'],
-        ['key', 'Licence keys', 'Make keys for the firewalls you sell and install.'],
-        ['kit', 'Marketing Kit', 'Logos, brochures, datasheets and slides with your name on them.'],
-        ['cap', 'Training', 'Courses for your installers on setting up and looking after HibraOS.'],
-        ['map', 'Partner Locator', 'Once approved, customers near you can find you on hibra.org.'],
-    ];
+    $gets = config('partners.gets');
 @endphp
 {{-- A navy band under a clear header, as on Home: what partners get. Below, the form and
      a side column, both on the header's edges. What is sent goes to the portal's

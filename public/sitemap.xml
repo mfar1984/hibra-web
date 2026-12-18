@@ -2,4 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.hibra.org/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.hibra.org/partner/apply</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.hibra.org/partner/program</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.hibra.org/partner/locator</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.hibra.org/partner/kit</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.hibra.org/partner/training</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

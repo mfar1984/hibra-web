@@ -231,3 +231,10 @@
 		term.addEventListener('shown', () => panes.forEach((p) => { if (!p.hidden) type(p); }), { once: true });
 	}
 })();
+
+// Partner Locator: choosing a country or state shows its partners at once. Changing the
+// country starts again from every state in it.
+document.querySelectorAll('select[data-submit]').forEach((s) => s.addEventListener('change', () => {
+	if (s.name === 'country' && s.form.state) s.form.state.value = '';
+	s.form.submit();
+}));

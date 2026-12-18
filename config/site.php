@@ -32,6 +32,8 @@ return [
         'sales' => 'sales@hibra.org',
         'marketing' => 'marketing@hibra.org',
     ],
+    // Where partners and customers sign in to the portal.
+    'portal_login' => env('PORTAL_LOGIN_URL', 'https://portal.hibra.org/sign-in'),
     'legal' => [
         'Privacy Policy',
         'Terms of Use',

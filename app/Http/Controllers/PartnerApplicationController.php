@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -15,48 +14,7 @@ class PartnerApplicationController extends Controller
 {
     public function show()
     {
-        return view('partner.apply', ['started' => Crypt::encryptString((string) time()), 'ladder' => $this->ladder()]);
-    }
-
-    // The four partner levels, with what each gives and needs as the portal's admin set
-    // them. Asked of the portal at most every ten minutes; without an answer the page
-    // still shows the levels with plain wording.
-    private function ladder(): array
-    {
-        $levels = Cache::get('partner-levels');
-        if ($levels === null) {
-            $levels = rescue(function () {
-                $r = Http::withToken((string) config('services.portal.key'))->acceptJson()->timeout(3)
-                    ->get(rtrim((string) config('services.portal.url'), '/').'/api/v1/partner-levels');
-
-                return $r->successful() ? collect($r->json('levels', []))->keyBy('level')->all() : null;
-            }, null, false);
-            if ($levels !== null) {
-                Cache::put('partner-levels', $levels, 600);
-            }
-        }
-        $names = ['registered' => 'Registered', 'silver' => 'Silver', 'gold' => 'Gold', 'platinum' => 'Platinum'];
-        $out = [];
-        foreach ($names as $key => $name) {
-            $l = $levels[$key] ?? null;
-            if ($l && ! empty($l['benefits'])) {
-                $text = implode(', ', $l['benefits']).'.';
-            } elseif ($l && $key !== 'registered') {
-                $n = $l['needs'] ?? [];
-                $text = 'Needs '.collect([
-                    ($n['licences_in_12_months'] ?? 0) > 0 ? $n['licences_in_12_months'].' licences sold in a year' : null,
-                    ($n['trained_staff'] ?? 0) > 0 ? $n['trained_staff'].' staff who passed Training' : null,
-                    ! empty($n['own_support']) ? 'your own first-line support' : null,
-                ])->filter()->join(', ', ' and ').'.';
-            } elseif ($key === 'registered') {
-                $text = 'Partner login, licence keys and the Marketing Kit.';
-            } else {
-                $text = 'Reached with more licences sold, trained staff and your own support.';
-            }
-            $out[] = ['name' => $l['name'] ?? $name, 'text' => $text];
-        }
-
-        return $out;
+        return view('partner.apply', ['started' => Crypt::encryptString((string) time()), 'ladder' => \App\Support\Portal::ladder()]);
     }
 
     public function store(Request $request)
