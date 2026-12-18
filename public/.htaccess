@@ -7,13 +7,15 @@
 
     # hibra.org lives at https://www.hibra.org. Only the real host names are sent on,
     # so the site still runs as it is on a test machine. Behind Cloudflare the visitor's
-    # https arrives as X-Forwarded-Proto, which stops a redirect loop.
+    # https arrives as X-Forwarded-Proto, which stops a redirect loop. The path is taken
+    # from the rule, not REQUEST_URI, so a host that maps the site into public/ through
+    # an outer .htaccess never shows /public in the address.
     RewriteCond %{HTTP_HOST} ^hibra\.org$ [NC]
-    RewriteRule ^ https://www.hibra.org%{REQUEST_URI} [L,R=301]
+    RewriteRule ^(.*)$ https://www.hibra.org/$1 [L,R=301]
     RewriteCond %{HTTP_HOST} ^www\.hibra\.org$ [NC]
     RewriteCond %{HTTPS} off
     RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
-    RewriteRule ^ https://www.hibra.org%{REQUEST_URI} [L,R=301]
+    RewriteRule ^(.*)$ https://www.hibra.org/$1 [L,R=301]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
@@ -25,8 +27,7 @@
 
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    RewriteRule ^(.+)/$ /$1 [L,R=301]
 
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
