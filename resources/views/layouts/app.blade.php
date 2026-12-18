@@ -7,7 +7,7 @@
         $title = trim($__env->yieldContent('title')) ?: 'HibraOS: Next-Generation Firewall';
         $description = trim($__env->yieldContent('description')) ?: 'HibraOS is a next-generation firewall that protects, filters and connects your network: firewall and NAT, intrusion prevention, web and DNS filtering, VPN and multi-WAN, managed from one console.';
         $canonical = 'https://www.hibra.org'.(request()->path() === '/' ? '/' : '/'.request()->path());
-        $image = 'https://www.hibra.org/images/og-hibraos.jpg';
+        $image = 'https://www.hibra.org/images/og-hibraos-v2.jpg';
     @endphp
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
@@ -30,14 +30,14 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="HibraOS: Every connection inspected. Every threat stopped.">
+    <meta property="og:image:alt" content="HibraOS, next-generation firewall">
 
     {{-- and on X --}}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $image }}">
-    <meta name="twitter:image:alt" content="HibraOS: Every connection inspected. Every threat stopped.">
+    <meta name="twitter:image:alt" content="HibraOS, next-generation firewall">
 
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
