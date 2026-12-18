@@ -36,12 +36,10 @@
             @endforeach
             <div class="mob">
                 <a class="live" href="#"><i></i>Threat Map</a>
-                <a class="btn" href="#">Sign in</a>
             </div>
         </nav>
         <div class="acts">
             <a class="live" href="#" title="Attacks stopped by HibraOS firewalls, as they happen"><i></i>Threat Map</a>
-            <a class="signin" href="#">Sign in</a>
             <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
         </div>
     </div>

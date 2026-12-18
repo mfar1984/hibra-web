@@ -73,8 +73,6 @@
 	.live:hover { opacity: 1; }
 	@keyframes beat { 70% { box-shadow: 0 0 0 7px #ff5a5a00; } 100% { box-shadow: 0 0 0 0 #ff5a5a00; } }
 	@media (prefers-reduced-motion: reduce) { .live i { animation: none; } }
-	.signin { opacity: .92; white-space: nowrap; }
-	.signin:hover { opacity: 1; text-decoration: underline; }
 	.btn.small { height: 38px; padding: 0 16px; font-size: 14px; background: #fff; color: #0b2259; }
 	.top.solid .btn.small, .top.open .btn.small { background: #2468f2; color: #fff; }
 	.burger { display: none; width: 40px; height: 40px; border: 0; background: none; color: inherit; cursor: pointer; padding: 10px 8px; }
@@ -91,7 +89,7 @@
 	}
 	@media (max-width: 1120px) {
 		.bar { padding: 0 22px; height: 64px; }
-		.signin, .btn.small, .acts .live { display: none; }
+		.btn.small, .acts .live { display: none; }
 		.burger { display: block; }
 		.menu { display: none; position: fixed; inset: 64px 0 0; overflow: auto; flex-direction: column; gap: 0; background: #fff; color: #17212b; padding: 8px 22px 40px; }
 		.top.open .menu { display: flex; }
