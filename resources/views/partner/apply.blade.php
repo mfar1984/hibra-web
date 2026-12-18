@@ -9,27 +9,34 @@
     $phone = config('site.manufacturer.phone');
     $ticks = fn ($name, $choices, $picked) => collect($choices)->map(fn ($label, $key) => ['key' => $key, 'label' => $label, 'on' => in_array($key, (array) $picked, true)]);
 @endphp
-{{-- Why and how on the left, the form on the right. What is sent goes to the portal's
+@php
+    $sales = config('site.emails.sales');
+    $gets = [
+        ['login', 'Partner login', 'See your customers, their firewalls and their licences in one place.'],
+        ['key', 'Licence keys', 'Make keys for the firewalls you sell and install.'],
+        ['kit', 'Marketing Kit', 'Logos, brochures, datasheets and slides with your name on them.'],
+        ['cap', 'Training', 'Courses for your installers on setting up and looking after HibraOS.'],
+        ['map', 'Partner Locator', 'Once approved, customers near you can find you on hibra.org.'],
+    ];
+@endphp
+{{-- A navy band under a clear header, as on Home: what partners get. Below, the form and
+     a side column, both on the header's edges. What is sent goes to the portal's
      Partners > Applications; this site keeps nothing. --}}
-<section class="apply">
-    <div class="apply-why">
-        <div class="apply-why-in">
-            <p class="crumbs">Partner / Partner Application</p>
-            <h1>Become a HibraOS partner</h1>
-            <p class="say">For companies that sell, install and look after networks for schools, government offices and businesses.</p>
-            <ol class="apply-steps">
-                <li><b>Send this form</b>It goes straight to the HibraOS partner team.</li>
-                <li><b>We talk to you</b>By e-mail or phone, about your company and your customers.</li>
-                <li><b>You start as a Registered partner</b>With a partner login, the Marketing Kit and licence keys for your customers.</li>
-            </ol>
-            <div class="levels-box">
-                <p class="small">Partner levels</p>
-                <div class="levels"><span>Registered</span><span>Silver</span><span>Gold</span><span>Platinum</span></div>
-            </div>
-            <p class="small ask">Questions first? <a href="mailto:{{ $mail }}">{{ $mail }}</a> · <a href="tel:{{ config('site.manufacturer.phone_link') }}">{{ $phone }}</a></p>
-        </div>
+<section class="hero apply-band">
+    <div class="wrap">
+        <p class="crumbs">Partner / Partner Application</p>
+        <h1>Become a HibraOS partner</h1>
+        <p class="lead">For companies that sell, install and look after networks for schools, government offices and businesses.</p>
+        <ul class="apply-gets">
+            @foreach ($gets as [$icon, $title, $text])
+                <li><i>@include('partner.icon', ['name' => $icon])</i><div><b>{{ $title }}</b><span>{{ $text }}</span></div></li>
+            @endforeach
+        </ul>
     </div>
+</section>
 
+<section class="apply-body">
+  <div class="wrap apply-grid">
     <div class="apply-form">
         @if (session('sent'))
             <div class="sent" role="status">
@@ -122,5 +129,29 @@
         </form>
         @endif
     </div>
+
+    <aside class="apply-side">
+        <div class="side-card">
+            <h3>What happens next</h3>
+            <ol class="apply-steps">
+                <li><b>Send this form</b>It goes straight to the HibraOS partner team.</li>
+                <li><b>We talk to you</b>By e-mail or phone, about your company and your customers.</li>
+                <li><b>You start as a Registered partner</b>With a partner login, the Marketing Kit and licence keys.</li>
+            </ol>
+        </div>
+        <div class="side-card">
+            <h3>Partner levels</h3>
+            <p class="mut">Every partner starts as Registered. The level rises with licences sold, staff who passed Training and own first-line support.</p>
+            <div class="levels"><span>Registered</span><span>Silver</span><span>Gold</span><span>Platinum</span></div>
+        </div>
+        <div class="side-card ask-card">
+            <h3>Questions first?</h3>
+            <p class="mut">The partner team answers on working days.</p>
+            <a href="mailto:{{ $mail }}"><i>@include('partner.icon', ['name' => 'mail'])</i><span>{{ $mail }}</span></a>
+            <a href="tel:{{ config('site.manufacturer.phone_link') }}"><i>@include('partner.icon', ['name' => 'phone'])</i><span>{{ $phone }}</span></a>
+            <a href="mailto:{{ $sales }}"><i>@include('partner.icon', ['name' => 'mail'])</i><span>{{ $sales }}<small>For buying for your own site</small></span></a>
+        </div>
+    </aside>
+  </div>
 </section>
 @endsection

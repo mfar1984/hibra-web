@@ -285,25 +285,39 @@
 	body > main { flex: 1 0 auto; display: flex; flex-direction: column; }
 	body > footer { flex: none; }
 
-	/* Partner Application: why and how on navy at the left, the form on white at the right. */
-	.apply { display: grid; grid-template-columns: minmax(340px, 4.2fr) 7.8fr; min-height: 100vh; }
-	.apply-why { background: radial-gradient(ellipse at 20% 10%, #12357f 0%, #0b2259 50%, #071637 100%); color: #fff; }
-	.apply-why-in { position: sticky; top: 0; padding: 130px clamp(28px, 4vw, 64px) 60px var(--edge); display: flex; flex-direction: column; gap: 30px; }
-	.apply .crumbs { margin: 0; font-size: 14px; color: #9fb4dc; }
-	.apply h1 { margin: -14px 0 0; font-size: clamp(32px, 3.2vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
-	.apply .say { margin: 0; color: #c9d7f5; font-size: 17px; max-width: 460px; }
+	/* Partner Application: a navy band under the clear header, as on Home; below it the
+	   form and a side column, both on the header's edges. */
+	.apply-band { min-height: 0; }
+	.apply-band .wrap { position: relative; z-index: 2; padding-top: 150px; padding-bottom: 56px; }
+	.apply-band .crumbs { margin: 0 0 14px; font-size: 14px; color: #9fb4dc; }
+	.apply-band h1 { margin: 0; font-size: clamp(34px, 3.4vw, 52px); line-height: 1.06; font-weight: 600; letter-spacing: -0.02em; }
+	.apply-band .lead { margin: 16px 0 0; font-size: 18px; color: #c9d7f5; max-width: 560px; }
+	.apply-gets { list-style: none; margin: 40px 0 0; padding: 28px 0 0; border-top: 1px solid #ffffff22; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+	.apply-gets li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
+	.apply-gets i { width: 34px; height: 34px; border-radius: 6px; background: #ffffff14; color: #8db4ff; display: grid; place-items: center; }
+	.apply-gets b { display: block; color: #fff; font-size: 15px; font-weight: 600; }
+	.apply-gets span { font-size: 13.5px; color: #9fb4dc; }
+	.apply-band svg, .apply-side svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+	.apply-body { background: #f5f7fa; padding: 48px 0 90px; }
+	.apply-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; }
+	.apply-form { background: #fff; border: 1px solid #e3e7ec; border-radius: 6px; padding: 36px 40px; }
+	.apply-side { position: sticky; top: 96px; display: grid; gap: 16px; }
+	.side-card { background: #fff; border: 1px solid #e3e7ec; border-radius: 6px; padding: 22px; }
+	.side-card h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; }
+	.side-card .mut { margin: 0 0 12px; color: #5c6b7a; font-size: 14px; }
 	.apply-steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
-	.apply-steps li { position: relative; padding: 0 0 26px 46px; color: #c9d7f5; font-size: 15px; counter-increment: s; }
-	.apply-steps li b { display: block; color: #fff; font-weight: 600; font-size: 16px; }
-	.apply-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #8db4ff; color: #8db4ff; font-size: 14px; font-weight: 600; display: grid; place-items: center; }
-	.apply-steps li::after { content: ''; position: absolute; left: 15px; top: 34px; bottom: 4px; width: 1px; background: #ffffff2a; }
-	.apply-steps li:last-child { padding-bottom: 0; } .steps li:last-child::after { display: none; }
+	.apply-steps li { position: relative; padding: 0 0 18px 42px; color: #5c6b7a; font-size: 14px; counter-increment: s; }
+	.apply-steps li b { display: block; color: #17212b; font-weight: 600; font-size: 15px; }
+	.apply-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: #eef3ff; color: #2468f2; font-size: 13.5px; font-weight: 600; display: grid; place-items: center; }
+	.apply-steps li::after { content: ''; position: absolute; left: 14px; top: 32px; bottom: 4px; width: 1px; background: #e3e7ec; }
+	.apply-steps li:last-child { padding-bottom: 0; } .apply-steps li:last-child::after { display: none; }
 	.levels { display: flex; flex-wrap: wrap; gap: 8px; }
-	.levels span { padding: 6px 14px; border-radius: 4px; border: 1px solid #ffffff33; font-size: 14px; color: #dbe6ff; }
-	.levels span:first-child { background: #ffffff14; border-color: #8db4ff; color: #fff; }
-	.apply .small { margin: 0 0 10px; font-size: 13.5px; color: #9fb4dc; }
-	.apply .ask { margin: 0; } .apply .ask a { color: #fff; border-bottom: 1px solid #ffffff55; }
-	.apply-form { padding: 120px clamp(24px, 3.5vw, 56px) 80px; max-width: 1080px; }
+	.levels span { padding: 6px 14px; border-radius: 4px; border: 1px solid #d6deea; font-size: 14px; color: #33414f; }
+	.levels span:first-child { border-color: #2468f2; background: #f2f6ff; color: #0b2259; font-weight: 600; }
+	.ask-card a { display: grid; grid-template-columns: 20px 1fr; column-gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #eef1f5; color: #17212b; font-size: 15px; }
+	.ask-card a i { color: #2468f2; display: grid; }
+	.ask-card a small { display: block; color: #8a9bab; font-size: 12.5px; }
+	.ask-card a:hover span { color: #2468f2; }
 	.apply-form h2 { margin: 0 0 6px; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
 	.lead-in { margin: 0 0 30px; color: #4a5866; }
 	.apply-sec { margin: 34px 0 16px; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
@@ -351,11 +365,16 @@
 	.sent h2 { margin: 14px 0 10px; }
 	.sent p { margin: 0 0 26px; color: #4a5866; font-size: 17px; }
 	.sent a:not(.btn) { color: #2468f2; }
-	@media (max-width: 1360px) { .five .choices, .six .choices { grid-template-columns: repeat(3, 1fr); } }
-	@media (max-width: 1000px) {
-		.apply { grid-template-columns: 1fr; }
-		.apply-why-in { position: static; padding: 110px var(--edge) 44px; }
-		.apply-form { padding: 44px var(--edge) 64px; }
+	@media (max-width: 1480px) { .five .choices, .six .choices { grid-template-columns: repeat(3, 1fr); } }
+	@media (max-width: 1200px) {
+		.apply-grid { grid-template-columns: 1fr; }
+		.apply-side { position: static; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+		.apply-gets { grid-template-columns: repeat(3, 1fr); }
+	}
+	@media (max-width: 700px) {
+		.apply-band .wrap { padding-top: 110px; }
+		.apply-gets { grid-template-columns: 1fr; }
+		.apply-form { padding: 24px 18px; }
 	}
 	@media (max-width: 640px) {
 		.f, .f .two { grid-template-columns: 1fr; }
