@@ -27,6 +27,7 @@
         <p class="crumbs">Partner / Partner Application</p>
         <h1>Become a HibraOS partner</h1>
         <p class="lead">For companies that sell, install and look after networks for schools, government offices and businesses.</p>
+        @include('partner.network')
         <ul class="apply-gets">
             @foreach ($gets as [$icon, $title, $text])
                 <li><i>@include('partner.icon', ['name' => $icon])</i><div><b>{{ $title }}</b><span>{{ $text }}</span></div></li>
@@ -140,9 +141,20 @@
             </ol>
         </div>
         <div class="side-card">
+            <h3>Have these ready</h3>
+            <ul class="ready">
+                <li>Your company's registration number</li>
+                <li>A person we can call about the application</li>
+                <li>The kinds of sites you look after, such as schools or offices</li>
+                <li>Roughly how many staff install networks</li>
+            </ul>
+        </div>
+        <div class="side-card levels-card">
             <h3>Partner levels</h3>
-            <p class="mut">Every partner starts as Registered. The level rises with licences sold, staff who passed Training and own first-line support.</p>
-            <div class="levels"><span>Registered</span><span>Silver</span><span>Gold</span><span>Platinum</span></div>
+            <p class="mut">Every partner starts as Registered. The level rises with licences sold in a year, staff who passed Training and your own first-line support.</p>
+            <ol class="ladder">
+                @foreach ($ladder as $l)<li><b>{{ $l['name'] }}</b><span>{{ $l['text'] }}</span></li>@endforeach
+            </ol>
         </div>
         <div class="side-card ask-card">
             <h3>Questions first?</h3>
