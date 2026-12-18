@@ -17,6 +17,10 @@
     RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
     RewriteRule ^(.*)$ https://www.hibra.org/$1 [L,R=301]
 
+    # An address typed with /public in it goes to the same page without it.
+    RewriteCond %{THE_REQUEST} \s/public(/|\s|\?) [NC]
+    RewriteRule ^(.*)$ /$1 [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
