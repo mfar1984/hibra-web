@@ -264,7 +264,8 @@
 	}
 
 	/* ---------- page not found ---------- */
-	.lost { padding: 150px 0 110px; background: linear-gradient(180deg, #f3f6fa, #fff); min-height: 70vh; }
+	.lost { flex: 1; display: flex; align-items: center; padding: 120px 0 80px; background: linear-gradient(180deg, #f3f6fa, #fff); }
+	.lost-in { width: 100%; }
 	.lost-in { position: relative; max-width: 720px; text-align: center; }
 	.lost-mark { width: 84px; height: 82px; margin: 0 auto 10px; display: block; animation: spin 24s linear infinite; }
 	@keyframes spin { to { transform: rotate(360deg); } }
@@ -278,3 +279,8 @@
 
 	/* the petal tips reach just past the drawing's frame: never cut them off */
 	svg:has(> use[href="#mark"]) { overflow: visible; }
+
+	/* The foot sits at the bottom of the window even on a short page. */
+	body { min-height: 100vh; display: flex; flex-direction: column; }
+	body > main { flex: 1 0 auto; display: flex; flex-direction: column; }
+	body > footer { flex: none; }
