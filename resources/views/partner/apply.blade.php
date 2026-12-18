@@ -57,7 +57,13 @@
             <div class="f">
                 @include('partner.field', ['name' => 'company', 'label' => 'Company name', 'auto' => 'organization', 'required' => true])
                 @include('partner.field', ['name' => 'registration', 'label' => 'Registration number', 'optional' => true])
-                @include('partner.field', ['name' => 'country', 'label' => 'Country', 'auto' => 'country-name', 'required' => true, 'default' => 'Malaysia'])
+                <div class="@error('country') has-err @enderror">
+                    <label for="country">Country</label>
+                    <select id="country" name="country" autocomplete="country-name" required>
+                        @foreach (config('countries') as $c)<option @selected(old('country', 'Malaysia') === $c)>{{ $c }}</option>@endforeach
+                    </select>
+                    @error('country')<p class="err">{{ $message }}</p>@enderror
+                </div>
                 <div class="two">
                     @include('partner.field', ['name' => 'state', 'label' => 'State', 'auto' => 'address-level1', 'optional' => true])
                     @include('partner.field', ['name' => 'city', 'label' => 'City', 'auto' => 'address-level2', 'optional' => true])
