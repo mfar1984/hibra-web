@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Page not found · HibraOS')
+@section('title', 'Page not found: HibraOS')
+@section('robots', 'noindex')
 
 @section('content')
     {{-- A page that does not exist: say so plainly and offer the ways on. --}}
