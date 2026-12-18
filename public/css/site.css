@@ -299,9 +299,11 @@
 	.apply-gets span { font-size: 13.5px; color: #9fb4dc; }
 	.apply-band svg, .apply-side svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 	.apply-body { background: #f5f7fa; padding: 48px 0 90px; }
-	.apply-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; }
+	.apply-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: stretch; }
 	.apply-form { background: #fff; border: 1px solid #e3e7ec; border-radius: 6px; padding: 36px 40px; }
-	.apply-side { position: sticky; top: 96px; display: grid; gap: 16px; }
+	.apply-side { display: flex; flex-direction: column; gap: 16px; }
+	/* The last card grows so the side column ends level with the form. */
+	.apply-side .ask-card { flex: 1; }
 	.side-card { background: #fff; border: 1px solid #e3e7ec; border-radius: 6px; padding: 22px; }
 	.side-card h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; }
 	.side-card .mut { margin: 0 0 12px; color: #5c6b7a; font-size: 14px; }
@@ -368,7 +370,7 @@
 	@media (max-width: 1480px) { .five .choices, .six .choices { grid-template-columns: repeat(3, 1fr); } }
 	@media (max-width: 1200px) {
 		.apply-grid { grid-template-columns: 1fr; }
-		.apply-side { position: static; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+		.apply-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 		.apply-gets { grid-template-columns: repeat(3, 1fr); }
 	}
 	@media (max-width: 700px) {
