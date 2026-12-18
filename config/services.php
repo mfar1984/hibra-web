@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    // The HibraOS portal, which keeps partner applications (key from its System > Integration).
+    'portal' => [
+        'url' => env('PORTAL_API_URL', 'https://portal.hibra.org'),
+        'key' => env('PORTAL_API_KEY'),
+    ],
+
 ];

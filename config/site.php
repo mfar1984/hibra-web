@@ -14,7 +14,7 @@ return [
         'phone_link' => '+60389590530',
         'whatsapp' => '+60 11-6344 0530',
         'whatsapp_link' => 'https://wa.me/601163440530',
-        'email' => 'support@ansartechnologies.my',
+        'email' => 'support@hibra.org',
     ],
     'developer' => [
         'name' => 'KF Legacy Resources',
@@ -24,6 +24,13 @@ return [
             'Branch: Sibu, Sarawak',
         ],
         'email' => 'support@kflegacyresources.com',
+    ],
+    // The HibraOS addresses shown on the site.
+    'emails' => [
+        'partner' => 'partner@hibra.org',
+        'support' => 'support@hibra.org',
+        'sales' => 'sales@hibra.org',
+        'marketing' => 'marketing@hibra.org',
     ],
     'legal' => [
         'Privacy Policy',

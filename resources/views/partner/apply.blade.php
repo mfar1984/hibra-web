@@ -1,0 +1,120 @@
+@extends('layouts.app')
+
+@section('title', 'Become a HibraOS partner: Partner Application')
+@section('description', 'Apply to become a HibraOS partner: sell, install and look after HibraOS firewalls for schools, government offices and businesses.')
+
+@section('content')
+@php
+    $mail = config('site.emails.partner');
+    $phone = config('site.manufacturer.phone');
+    $ticks = fn ($name, $choices, $picked) => collect($choices)->map(fn ($label, $key) => ['key' => $key, 'label' => $label, 'on' => in_array($key, (array) $picked, true)]);
+@endphp
+{{-- Why and how on the left, the form on the right. What is sent goes to the portal's
+     Partners > Applications; this site keeps nothing. --}}
+<section class="apply">
+    <div class="apply-why">
+        <div class="apply-why-in">
+            <p class="crumbs">Partner / Partner Application</p>
+            <h1>Become a HibraOS partner</h1>
+            <p class="say">For companies that sell, install and look after networks for schools, government offices and businesses.</p>
+            <ol class="apply-steps">
+                <li><b>Send this form</b>It goes straight to the HibraOS partner team.</li>
+                <li><b>We talk to you</b>By e-mail or phone, about your company and your customers.</li>
+                <li><b>You start as a Registered partner</b>With a partner login, the Marketing Kit and licence keys for your customers.</li>
+            </ol>
+            <div class="levels-box">
+                <p class="small">Partner levels</p>
+                <div class="levels"><span>Registered</span><span>Silver</span><span>Gold</span><span>Platinum</span></div>
+            </div>
+            <p class="small ask">Questions first? <a href="mailto:{{ $mail }}">{{ $mail }}</a> · <a href="tel:{{ config('site.manufacturer.phone_link') }}">{{ $phone }}</a></p>
+        </div>
+    </div>
+
+    <div class="apply-form">
+        @if (session('sent'))
+            <div class="sent" role="status">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+                <h2>Thank you, your application is with us</h2>
+                <p>The partner team will read it and reply by e-mail or phone. If you need to add anything, write to <a href="mailto:{{ $mail }}">{{ $mail }}</a>.</p>
+                <a class="btn blue" href="{{ url('/') }}">Back to the home page</a>
+            </div>
+        @else
+        <h2>Partner Application</h2>
+        <p class="lead-in">It takes about five minutes. Fields marked optional can be left empty.</p>
+
+        @if (session('failed'))
+            <div class="notice bad" role="alert">We could not send your application just now. Please try again in a moment, or e-mail it to <a href="mailto:{{ $mail }}">{{ $mail }}</a>.</div>
+        @elseif ($errors->any())
+            <div class="notice bad" role="alert">Please check the {{ $errors->count() === 1 ? 'field' : $errors->count().' fields' }} marked below.</div>
+        @endif
+
+        <form method="post" action="{{ route('partner.apply') }}" novalidate>
+            @csrf
+            <input type="hidden" name="started" value="{{ $started }}">
+            <div class="trap" aria-hidden="true"><label>Fax <input type="text" name="fax" tabindex="-1" autocomplete="off"></label></div>
+
+            <h3 class="apply-sec"><span>1</span>Your company</h3>
+            <div class="f">
+                @include('partner.field', ['name' => 'company', 'label' => 'Company name', 'auto' => 'organization', 'required' => true])
+                @include('partner.field', ['name' => 'registration', 'label' => 'Registration number', 'optional' => true])
+                @include('partner.field', ['name' => 'country', 'label' => 'Country', 'auto' => 'country-name', 'required' => true, 'default' => 'Malaysia'])
+                <div class="two">
+                    @include('partner.field', ['name' => 'state', 'label' => 'State', 'auto' => 'address-level1', 'optional' => true])
+                    @include('partner.field', ['name' => 'city', 'label' => 'City', 'auto' => 'address-level2', 'optional' => true])
+                </div>
+                @include('partner.field', ['name' => 'website', 'label' => 'Website', 'type' => 'url', 'auto' => 'url', 'optional' => true, 'placeholder' => 'https://'])
+                <div>
+                    <label for="staff">Staff who install networks <small>optional</small></label>
+                    <select id="staff" name="staff">
+                        <option value="">Choose</option>
+                        @foreach (config('partners.staff') as $k => $l)<option value="{{ $k }}" @selected(old('staff') === $k)>{{ $l }}</option>@endforeach
+                    </select>
+                </div>
+            </div>
+
+            <h3 class="apply-sec"><span>2</span>Who we talk to</h3>
+            <div class="f">
+                @include('partner.field', ['name' => 'contact_name', 'label' => 'Your name', 'auto' => 'name', 'required' => true])
+                @include('partner.field', ['name' => 'position', 'label' => 'Position', 'auto' => 'organization-title', 'optional' => true])
+                @include('partner.field', ['name' => 'email', 'label' => 'E-mail', 'type' => 'email', 'auto' => 'email', 'required' => true])
+                @include('partner.field', ['name' => 'phone', 'label' => 'Phone or WhatsApp', 'type' => 'tel', 'auto' => 'tel', 'required' => true, 'placeholder' => '+60 12-345 6789'])
+            </div>
+
+            <h3 class="apply-sec"><span>3</span>What you do</h3>
+            <div class="f">
+                <fieldset class="full ticks-row five @error('activities') has-err @enderror">
+                    <legend>What you do <small>choose all that fit</small></legend>
+                    <div class="choices">
+                        @foreach ($ticks('activities', config('partners.activities'), old('activities', [])) as $t)
+                            <label class="ck"><input type="checkbox" name="activities[]" value="{{ $t['key'] }}" @checked($t['on'])><i></i>{{ $t['label'] }}</label>
+                        @endforeach
+                    </div>
+                    @error('activities')<p class="err">{{ $message }}</p>@enderror
+                </fieldset>
+                <fieldset class="full ticks-row six">
+                    <legend>Who your customers are <small>optional</small></legend>
+                    <div class="choices">
+                        @foreach ($ticks('sectors', config('partners.sectors'), old('sectors', [])) as $t)
+                            <label class="ck"><input type="checkbox" name="sectors[]" value="{{ $t['key'] }}" @checked($t['on'])><i></i>{{ $t['label'] }}</label>
+                        @endforeach
+                    </div>
+                </fieldset>
+                <div class="full">
+                    <label for="message">Tell us more <small>optional</small></label>
+                    <textarea id="message" name="message" rows="5" maxlength="2000" placeholder="Where you work, the kind of sites you look after, and how you would like to work with HibraOS.">{{ old('message') }}</textarea>
+                    @error('message')<p class="err">{{ $message }}</p>@enderror
+                </div>
+            </div>
+
+            <label class="agree @error('agree') has-err @enderror"><input type="checkbox" name="agree" value="1" @checked(old('agree'))><i></i><span>I agree that HibraOS may keep these details to reply to me, as the Privacy Policy says.</span></label>
+            @error('agree')<p class="err">{{ $message }}</p>@enderror
+
+            <div class="send-row">
+                <button class="btn blue send">Send application
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+        </form>
+        @endif
+    </div>
+</section>
+@endsection

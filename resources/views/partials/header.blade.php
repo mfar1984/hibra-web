@@ -24,7 +24,7 @@
                                         <h4>{{ $group['heading'] }}</h4>
                                         <ul>
                                             @foreach ($group['links'] as $link)
-                                                <li><a href="#"><i>@include('partials.icon', ['name' => $link['icon']])</i><span>{{ $link['title'] }}<small>{{ $link['note'] }}</small></span></a></li>
+                                                <li><a href="{{ isset($link['href']) ? url($link['href']) : '#' }}"><i>@include('partials.icon', ['name' => $link['icon']])</i><span>{{ $link['title'] }}<small>{{ $link['note'] }}</small></span></a></li>
                                             @endforeach
                                         </ul>
                                     </div>

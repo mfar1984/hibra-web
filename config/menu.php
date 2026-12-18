@@ -121,7 +121,7 @@ return [
             ]],
             ['heading' => 'Become a partner', 'links' => [
                 ['title' => 'Partner Program', 'note' => 'Levels, benefits and requirements', 'icon' => 'handshake'],
-                ['title' => 'Partner Application', 'note' => 'Apply to become a partner', 'icon' => 'notes'],
+                ['title' => 'Partner Application', 'note' => 'Apply to become a partner', 'icon' => 'notes', 'href' => '/partner/apply'],
             ]],
             ['heading' => 'Partners', 'links' => [
                 ['title' => 'Partner Login', 'note' => 'Orders, licences and support', 'icon' => 'key'],
