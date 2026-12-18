@@ -232,9 +232,18 @@
 	}
 })();
 
-// Partner Locator: choosing a country or state shows its partners at once. Changing the
-// country starts again from every state in it.
-document.querySelectorAll('select[data-submit]').forEach((s) => s.addEventListener('change', () => {
-	if (s.name === 'country' && s.form.state) s.form.state.value = '';
-	s.form.submit();
-}));
+
+// Partner Application: show the chosen logo, and say at once when it is not a PNG of 2 MB or less.
+document.querySelectorAll('.logo-pick').forEach((box) => {
+	const input = box.querySelector('input[type=file]'), img = box.querySelector('.logo-prev img'), name = box.querySelector('.logo-txt b');
+	input.addEventListener('change', () => {
+		const f = input.files[0];
+		let msg = '';
+		if (f && f.type !== 'image/png') msg = 'The logo must be a PNG file.';
+		else if (f && f.size > 2 * 1024 * 1024) msg = 'The logo must be 2 MB or smaller.';
+		box.querySelector('.err.live')?.remove();
+		box.classList.toggle('has-err', !!msg);
+		if (msg) { input.value = ''; img.hidden = true; name.textContent = 'Choose a PNG file'; box.insertAdjacentHTML('beforeend', `<p class="err live">${msg}</p>`); return; }
+		if (f) { img.src = URL.createObjectURL(f); img.hidden = false; name.textContent = f.name; }
+	});
+});

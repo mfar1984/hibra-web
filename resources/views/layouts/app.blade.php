@@ -72,5 +72,6 @@
     </main>
     @include('partials.footer')
     <script src="{{ asset('js/site.js') }}?v={{ filemtime(public_path('js/site.js')) }}"></script>
+    @stack('scripts')
 </body>
 </html>

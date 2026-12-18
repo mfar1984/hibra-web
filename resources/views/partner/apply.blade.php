@@ -50,7 +50,7 @@
             <div class="notice bad" role="alert">Please check the {{ $errors->count() === 1 ? 'field' : $errors->count().' fields' }} marked below.</div>
         @endif
 
-        <form method="post" action="{{ route('partner.apply') }}" novalidate>
+        <form method="post" action="{{ route('partner.apply') }}" enctype="multipart/form-data" novalidate>
             @csrf
             <input type="hidden" name="started" value="{{ $started }}">
             <div class="trap" aria-hidden="true"><label>Fax <input type="text" name="fax" tabindex="-1" autocomplete="off"></label></div>
@@ -71,6 +71,16 @@
                     @include('partner.field', ['name' => 'city', 'label' => 'City', 'auto' => 'address-level2', 'optional' => true])
                 </div>
                 @include('partner.field', ['name' => 'website', 'label' => 'Website', 'type' => 'url', 'auto' => 'url', 'optional' => true, 'placeholder' => 'https://'])
+                <div class="logo-pick @error('logo') has-err @enderror">
+                    <label for="logo">Company logo <small>PNG, up to 2 MB</small></label>
+                    <label class="logo-drop" for="logo">
+                        <span class="logo-prev" aria-hidden="true"><img alt="" hidden></span>
+                        <span class="logo-txt"><b>Choose a PNG file</b><span>Shown beside your company in the Partner Locator once you are approved. A wide logo on a clear background looks best.</span></span>
+                    </label>
+                    <input id="logo" name="logo" type="file" accept="image/png" required aria-required="true" @error('logo') aria-invalid="true" aria-describedby="logo-err" @enderror>
+                    @error('logo')<p class="err" id="logo-err">{{ $message }}</p>@enderror
+                    @if ($errors->any() && ! $errors->has('logo'))<p class="hint">Please choose the logo again; files are not kept when the form comes back.</p>@endif
+                </div>
                 <div>
                     <label for="staff">Staff who install networks <small>optional</small></label>
                     <select id="staff" name="staff">

@@ -20,9 +20,10 @@ class PartnerPagesTest extends TestCase
     {
         return ['partners' => [
             ['name' => 'Gold Net Sdn Bhd', 'level' => 'gold', 'level_name' => 'Gold', 'country' => 'Malaysia', 'state' => 'Sarawak', 'city' => 'Sibu',
-                'phone' => '+60 84-123 456', 'email' => 'hello@goldnet.test', 'website' => 'https://www.goldnet.test'],
+                'phone' => '+60 84-123 456', 'email' => 'hello@goldnet.test', 'website' => 'https://www.goldnet.test', 'activities' => ['resell', 'install'],
+                'logo' => 'https://portal.test/api/v1/partners/1/logo?v=abc', 'lat' => 2.29, 'lon' => 111.83],
             ['name' => 'Kedai Rangkaian', 'level' => 'registered', 'level_name' => 'Registered', 'country' => 'Malaysia', 'state' => 'Selangor', 'city' => 'Shah Alam',
-                'phone' => null, 'email' => 'sales@kedai.test', 'website' => 'javascript:alert(1)'],
+                'phone' => null, 'email' => 'sales@kedai.test', 'website' => 'javascript:alert(1)', 'activities' => ['isp']],
             ['name' => 'Jakarta Secure', 'level' => 'silver', 'level_name' => 'Silver', 'country' => 'Indonesia', 'state' => 'Jakarta', 'city' => 'Jakarta',
                 'phone' => null, 'email' => null, 'website' => null],
         ]];
@@ -56,26 +57,48 @@ class PartnerPagesTest extends TestCase
         Http::assertSentCount(1);
     }
 
-    public function test_locator_lists_partners_and_filters_them(): void
+    // The cards shown, by name: every partner is on the page, the others carry "hidden".
+    private function visible(string $html): array
     {
-        Http::fake(['portal.test/api/v1/partners' => Http::response($this->partners())]);
-        $this->get('/partner/locator')->assertOk()->assertSee('Gold Net Sdn Bhd')->assertSee('Jakarta Secure')->assertSee('3 partners');
-        $this->get('/partner/locator?country=Malaysia')->assertOk()->assertSee('Gold Net Sdn Bhd')->assertSee('Kedai Rangkaian')->assertDontSee('Jakarta Secure');
-        $this->get('/partner/locator?country=Malaysia&state=Sarawak')->assertOk()->assertSee('Gold Net Sdn Bhd')->assertDontSee('Kedai Rangkaian')
-            ->assertSee('1 partner in Sarawak, Malaysia');
-        $this->get('/partner/locator?q=shah')->assertOk()->assertSee('Kedai Rangkaian')->assertDontSee('Gold Net Sdn Bhd');
+        preg_match_all('/<li class="pl-card" data-i="\d+"\s*>.*?<h4>(.*?)<\/h4>/s', $html, $m);
+
+        return $m[1];
     }
 
-    public function test_locator_never_links_a_website_that_is_not_http(): void
+    public function test_locator_opens_on_the_visitors_country(): void
     {
         Http::fake(['portal.test/api/v1/partners' => Http::response($this->partners())]);
-        $this->get('/partner/locator')->assertOk()->assertDontSee('javascript:alert', false)->assertSee('goldnet.test');
+        $r = $this->get('/partner/locator', ['CF-IPCountry' => 'MY'])->assertOk()->assertSee('Partners in <span data-where>Malaysia</span>', false)
+            ->assertSee('Malaysia, based on where you are')->assertSee('2 partners in Malaysia');
+        $this->assertSame(['Gold Net Sdn Bhd', 'Kedai Rangkaian'], $this->visible($r->getContent()));
+        $r->assertSee('<option selected>Asia Pacific</option>', false)->assertSee('Malaysia (2)');
+
+        // No country known: the whole world.
+        $r = $this->get('/partner/locator')->assertOk()->assertSee('3 partners in 2 countries');
+        $this->assertCount(3, $this->visible($r->getContent()));
     }
 
-    public function test_locator_without_matches_points_to_sales(): void
+    public function test_locator_filters_by_region_country_state_type_and_level(): void
     {
         Http::fake(['portal.test/api/v1/partners' => Http::response($this->partners())]);
-        $this->get('/partner/locator?q=nothing-here')->assertOk()->assertSee('No partner matches your search')->assertSee('sales@hibra.org');
+        $names = fn ($q) => $this->visible($this->get('/partner/locator?'.$q, ['CF-IPCountry' => 'MY'])->assertOk()->getContent());
+        $this->assertSame(['Gold Net Sdn Bhd', 'Kedai Rangkaian', 'Jakarta Secure'], $names('region=Asia+Pacific'));
+        $this->assertSame([], $names('region=Europe'));
+        $this->assertSame(['Jakarta Secure'], $names('country=Indonesia'));
+        $this->assertSame(['Gold Net Sdn Bhd'], $names('country=Malaysia&state=Sarawak'));
+        $this->assertSame(['Kedai Rangkaian'], $names('region=&type[]=isp'));
+        $this->assertSame(['Gold Net Sdn Bhd', 'Jakarta Secure'], $names('region=&level[]=gold&level[]=silver'));
+        $this->get('/partner/locator?region=Europe')->assertSee('No partner in <span data-none-where>Europe</span> yet', false)->assertSee('sales@hibra.org');
+        // Every country of a region is in the list, with or without partners.
+        $this->get('/partner/locator?region=Europe')->assertSee('>Germany</option>', false)->assertSee('All countries in Europe');
+    }
+
+    public function test_locator_shows_logos_and_never_links_a_website_that_is_not_http(): void
+    {
+        Http::fake(['portal.test/api/v1/partners' => Http::response($this->partners())]);
+        $this->get('/partner/locator?region=')->assertOk()->assertDontSee('javascript:alert', false)->assertSee('goldnet.test')
+            ->assertSee('<img src="https://portal.test/api/v1/partners/1/logo?v=abc"', false)->assertSee('<b>KR</b>', false)
+            ->assertSee('Reseller · Installer')->assertSee('"lat":2.29', false);
     }
 
     public function test_locator_without_the_portal_points_to_sales(): void

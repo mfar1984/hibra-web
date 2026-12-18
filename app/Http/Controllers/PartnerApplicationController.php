@@ -41,8 +41,12 @@ class PartnerApplicationController extends Controller
             'sectors' => 'nullable|array',
             'sectors.*' => Rule::in(array_keys(config('partners.sectors'))),
             'message' => 'nullable|string|max:2000',
+            'logo' => 'required|file|mimes:png|mimetypes:image/png|max:2048|dimensions:min_width=64,min_height=64,max_width=6000,max_height=6000',
             'agree' => 'accepted',
         ], [
+            'logo.required' => 'Choose your company logo as a PNG file.',
+            'logo.mimes' => 'The logo must be a PNG file.', 'logo.mimetypes' => 'The logo must be a PNG file.',
+            'logo.max' => 'The logo must be 2 MB or smaller.', 'logo.dimensions' => 'The logo must be at least 64 pixels wide and high.',
             'activities.required' => 'Choose at least one thing your company does.',
             'agree.accepted' => 'Please agree, so we can keep your details to reply.',
             'phone.regex' => 'Use digits, spaces, +, - and brackets only.',
@@ -50,11 +54,22 @@ class PartnerApplicationController extends Controller
             'company' => 'company name', 'contact_name' => 'your name', 'email' => 'e-mail',
             'phone' => 'phone or WhatsApp', 'registration' => 'registration number', 'message' => 'message',
         ]);
-        unset($d['agree']);
+        unset($d['agree'], $d['logo']);
+        $logo = $request->file('logo');
+        // Sent as a form with the logo attached; lists go as name[] parts.
+        $parts = [];
+        foreach ($d + ['ip' => $request->ip()] as $k => $v) {
+            foreach (is_array($v) ? $v : [$v] as $one) {
+                if ($one !== null) {
+                    $parts[] = ['name' => is_array($v) ? $k.'[]' : $k, 'contents' => (string) $one];
+                }
+            }
+        }
 
         try {
-            $r = Http::withToken((string) config('services.portal.key'))->acceptJson()->timeout(10)
-                ->post(rtrim(config('services.portal.url'), '/').'/api/v1/partner-applications', $d + ['ip' => $request->ip()]);
+            $r = Http::withToken((string) config('services.portal.key'))->acceptJson()->timeout(20)
+                ->attach('logo', file_get_contents($logo->getRealPath()), 'logo.png', ['Content-Type' => 'image/png'])
+                ->post(rtrim(config('services.portal.url'), '/').'/api/v1/partner-applications', $parts);
             $ok = $r->successful();
             if (! $ok) {
                 Log::warning('Partner application not taken by the portal', ['status' => $r->status()]);

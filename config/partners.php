@@ -17,6 +17,14 @@ return [
         'health' => 'Health',
         'homes' => 'Homes',
     ],
+    // The same activities as kinds of partner, for the Partner Locator's Type filter.
+    'types' => [
+        'resell' => 'Reseller',
+        'install' => 'Installer',
+        'support' => 'Managed services',
+        'isp' => 'Internet provider',
+        'integrator' => 'System integrator',
+    ],
     'staff' => ['1-5' => '1–5', '6-20' => '6–20', '21-50' => '21–50', '51+' => 'More than 50'],
     // What every partner gets, shown on the Partner pages: [icon, title, text].
     'gets' => [

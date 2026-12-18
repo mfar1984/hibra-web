@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Http\Client\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -15,6 +16,7 @@ class PartnerApplicationTest extends TestCase
             'started' => Crypt::encryptString((string) (time() - 60)),
             'company' => 'Example Net', 'country' => 'Malaysia', 'contact_name' => 'Sam', 'email' => 'sam@example.test',
             'phone' => '+60 12-345 6789', 'activities' => ['resell'], 'sectors' => ['schools'], 'agree' => '1',
+            'logo' => UploadedFile::fake()->image('logo.png', 240, 80),
         ];
     }
 
@@ -35,7 +37,10 @@ class PartnerApplicationTest extends TestCase
         Http::fake(['portal.test/*' => Http::response(['id' => 1], 201)]);
         $this->post('/partner/apply', $this->form())->assertRedirect('/partner/apply')->assertSessionHas('sent', 'Example Net');
         Http::assertSent(fn (Request $r) => $r->url() === 'https://portal.test/api/v1/partner-applications'
-            && $r->hasHeader('Authorization', 'Bearer hk_test') && $r['activities'] === ['resell'] && ! isset($r['agree']) && ! isset($r['started']));
+            && $r->hasHeader('Authorization', 'Bearer hk_test') && $r->isMultipart()
+            && collect($r->data())->contains(fn ($p) => $p['name'] === 'activities[]' && $p['contents'] === 'resell')
+            && collect($r->data())->contains(fn ($p) => $p['name'] === 'logo' && ($p['filename'] ?? '') === 'logo.png')
+            && ! collect($r->data())->contains(fn ($p) => in_array($p['name'], ['agree', 'started'], true)));
     }
 
     public function test_says_so_when_the_portal_fails(): void
@@ -58,6 +63,15 @@ class PartnerApplicationTest extends TestCase
         Http::fake();
         $this->post('/partner/apply', $this->form(['activities' => ['hacking'], 'agree' => null]))
             ->assertSessionHasErrors(['activities.0', 'agree']);
+        Http::assertNothingSent();
+    }
+
+    public function test_the_logo_must_be_a_png_of_2_mb_or_less(): void
+    {
+        Http::fake();
+        $this->post('/partner/apply', $this->form(['logo' => null]))->assertSessionHasErrors('logo');
+        $this->post('/partner/apply', $this->form(['logo' => UploadedFile::fake()->image('logo.jpg', 240, 80)]))->assertSessionHasErrors('logo');
+        $this->post('/partner/apply', $this->form(['logo' => UploadedFile::fake()->image('logo.png', 240, 80)->size(2100)]))->assertSessionHasErrors('logo');
         Http::assertNothingSent();
     }
 }
