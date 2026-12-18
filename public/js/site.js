@@ -124,10 +124,13 @@
 	addEventListener('resize', size);
 	if (still) { for (let i = 0; i < 40; i++) { spawn(); dots[i].x = Math.random() * W; } }
 	requestAnimationFrame(draw);
+})();
 
-	// feature cards come up once, as they reach the screen
-	const io = new IntersectionObserver((es) => es.forEach((e) => {
-		if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-	}), { threshold: 0.2 });
-	document.querySelectorAll('.card').forEach((c, i) => { c.style.transitionDelay = `${(i % 3) * 90}ms`; io.observe(c); });
+// Home: command line / API / assistant tabs
+(() => {
+	const tabs = document.querySelectorAll('.tabs [data-tab]');
+	tabs.forEach((t) => t.addEventListener('click', () => {
+		tabs.forEach((o) => o.setAttribute('aria-selected', String(o === t)));
+		document.querySelectorAll('.term [data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== t.dataset.tab; });
+	}));
 })();
