@@ -18,7 +18,7 @@
     {{-- What the admin sees: the console, drawn from the real Overview page. --}}
     <section class="sec console-sec" id="features">
         <div class="wrap split">
-            <div class="say">
+            <div class="say rv">
                 <h2>See what your network is doing, as it happens</h2>
                 <p>One page tells you whether everything is healthy: each internet line, every device, what is being blocked and why. When something is wrong, it says what and where.</p>
                 <ul class="ticks">
@@ -27,19 +27,19 @@
                     <li>Every block explained, with the rule that made it</li>
                 </ul>
             </div>
-            <div class="screen" aria-hidden="true">
+            <div class="screen rv" aria-hidden="true">
                 <div class="s-top"><i></i><i></i><i></i><span>Overview</span></div>
                 <div class="s-body">
                     <aside><b></b><b class="on"></b><b></b><b></b><b></b><b></b><b></b></aside>
                     <div class="s-main">
-                        <div class="s-health"><span class="ok">Healthy</span><em>All 14 checks passed</em></div>
+                        <div class="s-health"><span class="ok">Healthy</span><em>All 14 checks passed</em><span class="live-tag"><i></i>Live</span></div>
                         <div class="s-tiles">
                             <div><small>WAN 1 · PPPoE</small><strong>Up</strong><svg viewBox="0 0 100 24"><path d="M0 18 L10 15 L20 16 L30 9 L40 12 L50 6 L60 10 L70 5 L80 8 L90 4 L100 7"/></svg></div>
                             <div><small>WAN 2 · 5G</small><strong>Standby</strong><svg viewBox="0 0 100 24"><path d="M0 20 L20 20 L40 19 L60 20 L80 19 L100 20"/></svg></div>
                             <div><small>Devices</small><strong>48</strong><svg viewBox="0 0 100 24"><path d="M0 14 L15 13 L30 15 L45 11 L60 12 L75 9 L100 10"/></svg></div>
-                            <div class="red"><small>Blocked today</small><strong>1,206</strong><svg viewBox="0 0 100 24"><path d="M0 16 L12 12 L25 17 L37 6 L50 14 L62 9 L75 15 L87 5 L100 11"/></svg></div>
+                            <div class="red"><small>Blocked today</small><strong id="blocked">1,206</strong><svg viewBox="0 0 100 24"><path d="M0 16 L12 12 L25 17 L37 6 L50 14 L62 9 L75 15 L87 5 L100 11"/></svg></div>
                         </div>
-                        <div class="s-rows">
+                        <div class="s-rows" id="feed">
                             <div><span class="dot r"></span>Blocked<em>Intrusion attempt on port 22</em><small>from 185.x.x.x</small></div>
                             <div><span class="dot r"></span>Blocked<em>Known malware site</em><small>laptop-finance</small></div>
                             <div><span class="dot b"></span>Allowed<em>Microsoft Teams</em><small>meeting-room</small></div>
@@ -55,8 +55,8 @@
     <section class="sec path-sec">
         <div class="wrap">
             <h2>The path every connection takes</h2>
-            <p class="lead">Each connection is checked in the same order, and the answer is written down, so you can always see why something was let through or stopped.</p>
-            <ol class="path">
+            <p class="lead rv">Each connection is checked in the same order, and the answer is written down, so you can always see why something was let through or stopped.</p>
+            <ol class="path" id="path"><span class="pkt" aria-hidden="true"></span>
                 <li><b>Arrives</b><span>On any line: fibre, PPPoE, cable, 4G or 5G.</span></li>
                 <li><b>Identified</b><span>Which device, which person, which application.</span></li>
                 <li><b>Checked</b><span>Against your rules, intrusion signatures and antivirus.</span></li>
@@ -78,7 +78,7 @@
                     <button role="tab" aria-selected="false" data-tab="ai">AI assistant</button>
                 </div>
             </div>
-            <div class="term">
+            <div class="term rv">
                 <pre data-pane="cli"><span class="p">hibra&gt;</span> show gateways status
 <span class="d">NAME    LINE    STATE    LATENCY   LOSS</span>
 WAN1    pppoe   <span class="g">up</span>       4 ms      0 %
@@ -110,29 +110,27 @@ and apply it when you are ready.</span></pre>
         </div>
     </section>
 
-    {{-- Commitments, each one a decision already built into the product. --}}
+    {{-- What stays the admin's, beside the four steps from the box: both are decisions already built in. --}}
     <section class="sec own-sec">
-        <div class="wrap">
-            <h2>Your network stays yours</h2>
-            <div class="own">
-                <div><h3>Never cut off</h3><p>A licence problem never stops your traffic. At most, updates wait until it is sorted out.</p></div>
-                <div><h3>Nothing shared unless you say so</h3><p>Attack data for the threat map is off until an administrator turns it on.</p></div>
-                <div><h3>Your own AI key</h3><p>The assistant uses the provider and key you choose. It suggests changes; you apply them.</p></div>
-                <div><h3>Every change on record</h3><p>Who changed what, and when. A bad update rolls back by itself at the next start.</p></div>
+        <div class="wrap duo">
+            <div class="rv">
+                <h2>Your network stays yours</h2>
+                <div class="own">
+                    <div><i>@include('partials.icon', ['name' => 'shield'])</i><h3>Never cut off</h3><p>A licence problem never stops your traffic. At most, updates wait.</p></div>
+                    <div><i>@include('partials.icon', ['name' => 'lock'])</i><h3>Nothing shared unless you say so</h3><p>Threat-map data stays off until an administrator turns it on.</p></div>
+                    <div><i>@include('partials.icon', ['name' => 'key'])</i><h3>Your own AI key</h3><p>Your provider, your key. It suggests changes; you apply them.</p></div>
+                    <div><i>@include('partials.icon', ['name' => 'history'])</i><h3>Every change on record</h3><p>Who changed what and when. A bad update rolls back at the next start.</p></div>
+                </div>
             </div>
-        </div>
-    </section>
-
-    {{-- From the box to a protected network: a real sequence. --}}
-    <section class="sec start-sec">
-        <div class="wrap">
-            <h2>From the box to a protected network</h2>
-            <ol class="steps">
-                <li><b>Write the installer</b><span>Put the HibraOS ISO on a USB drive.</span></li>
-                <li><b>Install</b><span>Start the unit from the USB drive and choose its model.</span></li>
-                <li><b>Connect the internet</b><span>The setup guide finds your line: DHCP, PPPoE, 4G or 5G.</span></li>
-                <li><b>Activate</b><span>Online, or offline by QR code. Start with a 30-day trial.</span></li>
-            </ol>
+            <div class="rv">
+                <h2>From the box to a protected network</h2>
+                <ol class="steps">
+                    <li><b>Write the installer</b><span>Put the HibraOS ISO on a USB drive.</span></li>
+                    <li><b>Install</b><span>Start from the USB drive and choose the model.</span></li>
+                    <li><b>Connect the internet</b><span>DHCP, PPPoE, 4G or 5G, found by the setup guide.</span></li>
+                    <li><b>Activate</b><span>Online, or offline by QR code. 30-day trial.</span></li>
+                </ol>
+            </div>
         </div>
     </section>
 

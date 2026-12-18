@@ -126,11 +126,107 @@
 	requestAnimationFrame(draw);
 })();
 
-// Home: command line / API / assistant tabs
+// Home: sections that come in once, a console that keeps working, a packet on the path,
+// and a terminal that types. All of it stays still for people who ask for less motion.
 (() => {
+	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const seen = new IntersectionObserver((es) => es.forEach((e) => {
+		if (!e.isIntersecting) return;
+		e.target.classList.add('in');
+		seen.unobserve(e.target);
+		e.target.dispatchEvent(new Event('shown'));
+	}), { threshold: 0.18 });
+	document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = `${(i % 2) * 120}ms`; seen.observe(el); });
+
+	// the console: new events arrive at the top, the oldest leaves
+	const feed = document.getElementById('feed');
+	const count = document.getElementById('blocked');
+	const events = [
+		['r', 'Blocked', 'Port scan from outside', 'from 45.x.x.x'],
+		['b', 'Allowed', 'Microsoft 365', 'laptop-hr'],
+		['r', 'Blocked', 'Phishing site', 'phone-reception'],
+		['b', 'Allowed', 'Software update', 'server-01'],
+		['r', 'Blocked', 'Too many sign-in attempts', 'from 103.x.x.x'],
+		['r', 'Blocked', 'Gambling category', 'guest Wi-Fi'],
+		['b', 'Allowed', 'Zoom meeting', 'meeting-room'],
+		['r', 'Blocked', 'File type .exe in download', 'laptop-sales'],
+		['r', 'Blocked', 'Known command server', 'camera-lobby'],
+	];
+	let n = 0, total = 1206;
+	if (feed && !still) setInterval(() => {
+		if (document.hidden) return;
+		const [c, act, what, who] = events[n++ % events.length];
+		const row = document.createElement('div');
+		row.className = 'new' + (c === 'r' ? ' blk' : '');
+		row.innerHTML = `<span class="dot ${c}"></span>${act}<em>${what}</em><small>${who}</small>`;
+		feed.prepend(row);
+		if (feed.children.length > 5) feed.lastElementChild.remove();
+		if (c === 'r' && count) {
+			total += 1;
+			count.textContent = total.toLocaleString('en');
+			count.classList.add('bump');
+			setTimeout(() => count.classList.remove('bump'), 500);
+		}
+	}, 2200);
+
+	// the path: a packet runs the five steps; every third one is stopped at the end
+	const path = document.getElementById('path');
+	if (path && !still) {
+		const pkt = path.querySelector('.pkt');
+		const steps = [...path.querySelectorAll('li')];
+		let run = 0;
+		const go = () => {
+			if (document.hidden || matchMedia('(max-width: 1100px)').matches) return setTimeout(go, 1500);
+			const bad = run++ % 3 === 2;
+			pkt.classList.toggle('bad', bad);
+			const w = path.clientWidth;
+			const t0 = performance.now(), dur = 3600;
+			steps.forEach((s) => s.classList.remove('lit'));
+			const tick = (t) => {
+				const k = Math.min(1, (t - t0) / dur);
+				const x = k * (steps[steps.length - 1].offsetLeft + 14);
+				pkt.style.opacity = k < 0.97 ? 1 : 0;
+				pkt.style.transform = `translateX(${x}px)`;
+				steps.forEach((s) => { if (x >= s.offsetLeft + 4) s.classList.add('lit'); });
+				if (k < 1) requestAnimationFrame(tick); else setTimeout(go, 900);
+			};
+			requestAnimationFrame(tick);
+		};
+		path.closest('.sec').querySelector('.rv')?.addEventListener('shown', () => setTimeout(go, 300), { once: true });
+	}
+
+	// the terminal: tabs, and the chosen one types itself out
 	const tabs = document.querySelectorAll('.tabs [data-tab]');
+	const panes = document.querySelectorAll('.term [data-pane]');
+	const html = new Map([...panes].map((p) => [p, p.innerHTML]));
+	let typing = 0;
+	const type = (pane) => {
+		const id = ++typing;
+		const full = html.get(pane);
+		if (still) { pane.innerHTML = full; return; }
+		// type the text, but put tags in whole so the colours hold
+		const parts = full.split(/(<[^>]+>)/);
+		let out = '', pi = 0, ci = 0;
+		const step = () => {
+			if (id !== typing) return;
+			let budget = 3;
+			while (budget > 0 && pi < parts.length) {
+				const part = parts[pi];
+				if (part.startsWith('<')) { out += part; pi++; continue; }
+				if (ci < part.length) { out += part[ci++]; budget--; } else { pi++; ci = 0; }
+			}
+			pane.innerHTML = out + (pi < parts.length ? '<span class="cur"></span>' : '<span class="cur"></span>');
+			if (pi < parts.length) setTimeout(step, 16);
+		};
+		step();
+	};
 	tabs.forEach((t) => t.addEventListener('click', () => {
 		tabs.forEach((o) => o.setAttribute('aria-selected', String(o === t)));
-		document.querySelectorAll('.term [data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== t.dataset.tab; });
+		panes.forEach((p) => { p.hidden = p.dataset.pane !== t.dataset.tab; if (!p.hidden) type(p); });
 	}));
+	const term = document.querySelector('.term');
+	if (term) {
+		if (!still) panes.forEach((p) => { if (!p.hidden) p.innerHTML = ''; });
+		term.addEventListener('shown', () => panes.forEach((p) => { if (!p.hidden) type(p); }), { once: true });
+	}
 })();
