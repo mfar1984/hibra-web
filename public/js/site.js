@@ -38,6 +38,7 @@
 
 (() => {
 	const cv = document.getElementById('flow');
+	if (!cv) return; // only Home has the animation
 	const ctx = cv.getContext('2d');
 	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const P1 = new Path2D('M100 96 C90 72 66 56 66 32 C69 14 90 10 100 21 Z M109.5 102.9 C129.2 86 137 58.2 159.9 50.8 C177.9 48.1 188.2 66.8 180.8 79.7 Z M105.9 114.1 C128.1 127.6 156.9 126.5 171 145.9 C179.2 162.2 164.5 177.8 150 174.8 Z M94.1 114.1 C88.1 139.4 98.1 166.4 84 185.9 C71 198.7 51.7 189.5 50 174.8 Z M90.5 102.9 C64.6 105 41.9 122.9 19.1 115.5 C2.9 107.1 5.6 85.8 19.2 79.7 Z');
