@@ -275,3 +275,6 @@
 	.btn.blue { background: #2468f2; color: #fff; }
 	.btn.blue:hover { background: #1b56d0; }
 	@media (prefers-reduced-motion: reduce) { .lost-mark { animation: none; } }
+
+	/* the petal tips reach just past the drawing's frame: never cut them off */
+	svg:has(> use[href="#mark"]) { overflow: visible; }
