@@ -9,7 +9,7 @@
             <div class="copy">
                 <h1><span>Every connection inspected.</span><span>Every threat stopped.</span></h1>
                 <p>HibraOS is a next-generation firewall that protects, filters and connects your network, managed from one console.</p>
-                <div class="cta"><a class="btn main" href="#">Get started</a><a class="btn line" href="#features">See features</a></div>
+                <div class="cta"><a class="btn main" href="{{ config('services.docs.url') }}/getting-started/" target="_blank" rel="noopener">Get started</a><a class="btn line" href="#features">See features</a></div>
             </div>
         </div>
         <div class="legend"><span><i style="background:#8db4ff"></i>Allowed</span><span><i style="background:#ff6b6b"></i>Blocked</span></div>
@@ -140,7 +140,7 @@ and apply it when you are ready.</span></pre>
                 <h2>Try HibraOS on your own hardware</h2>
                 <p>Download the installer, then follow the guide from the first start.</p>
             </div>
-            <div class="cta"><a class="btn main" href="#">Download HibraOS</a><a class="btn line" href="#">Read the guide</a></div>
+            <div class="cta"><a class="btn main" href="#">Download HibraOS</a><a class="btn line" href="{{ config('services.docs.url') }}/getting-started/" target="_blank" rel="noopener">Read the guide</a></div>
         </div>
     </section>
 @endsection

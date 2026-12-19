@@ -6,6 +6,8 @@
             <svg width="32" height="31" viewBox="5 11.5 190 184" aria-hidden="true"><use href="#mark"/></svg><span>Hibra<b>OS</b></span>
         </a>
         <nav class="menu" id="menu" aria-label="Main">
+            {{-- The documentation is a site of its own, so it opens beside this one. --}}
+            @php($newTab = fn (string $href) => str_starts_with($href, config('services.docs.url')))
             @foreach (config('menu') as $item)
                 <div>
                     <button type="button" aria-expanded="false">{{ $item['title'] }}</button>
@@ -15,7 +17,10 @@
                                 <h3>{{ $item['title'] }}</h3>
                                 <p>{{ $item['intro'] }}</p>
                                 @isset($item['card'])
-                                    <a class="cardlink" href="#"><b>{{ $item['card']['title'] }}</b><span>{{ $item['card']['note'] }}</span></a>
+                                    <a class="cardlink" href="{{ $item['card']['href'] ?? '#' }}" @if ($newTab($item['card']['href'] ?? '')) target="_blank" rel="noopener" @endif><b>{{ $item['card']['title'] }}</b><span>{{ $item['card']['note'] }}</span></a>
+                                @endisset
+                                @isset($item['all'])
+                                    <a class="all" href="{{ $item['all']['href'] }}" target="_blank" rel="noopener">{{ $item['all']['title'] }}</a>
                                 @endisset
                             </div>
                             <div class="cols">
@@ -24,7 +29,7 @@
                                         <h4>{{ $group['heading'] }}</h4>
                                         <ul>
                                             @foreach ($group['links'] as $link)
-                                                <li><a href="{{ isset($link['href']) ? url($link['href']) : '#' }}"><i>@include('partials.icon', ['name' => $link['icon']])</i><span>{{ $link['title'] }}<small>{{ $link['note'] }}</small></span></a></li>
+                                                <li><a href="{{ isset($link['href']) ? url($link['href']) : '#' }}" @if ($newTab($link['href'] ?? '')) target="_blank" rel="noopener" @endif><i>@include('partials.icon', ['name' => $link['icon']])</i><span>{{ $link['title'] }}<small>{{ $link['note'] }}</small></span></a></li>
                                             @endforeach
                                         </ul>
                                     </div>

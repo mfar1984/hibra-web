@@ -1,6 +1,9 @@
 <?php
 
 // The main menu of hibra.org: each entry opens a panel of its pages, grouped.
+// The documents are a site of their own (hibra-docs), opened in a new tab.
+$docs = rtrim(env('DOCS_URL', 'https://docs.hibra.org'), '/');
+
 return [
     [
         'title' => 'Product',
@@ -41,25 +44,26 @@ return [
     [
         'title' => 'Documentation',
         'intro' => 'Install, set up and run HibraOS, from the first start to every page of the console.',
-        'card' => ['title' => 'New to HibraOS?', 'note' => 'Install and set up a unit in under an hour'],
+        'card' => ['title' => 'New to HibraOS?', 'note' => 'Install and set up a unit in under an hour', 'href' => $docs.'/getting-started/'],
+        'all' => ['title' => 'All documentation', 'href' => $docs.'/'],
         'groups' => [
             ['heading' => 'Start here', 'links' => [
-                ['title' => 'Getting Started', 'note' => 'Requirements, USB installer, first setup', 'icon' => 'rocket'],
-                ['title' => 'Activation', 'note' => 'Online, or offline by QR code or file', 'icon' => 'key'],
+                ['title' => 'Getting Started', 'note' => 'Requirements, USB installer, first setup', 'icon' => 'rocket', 'href' => $docs.'/getting-started/'],
+                ['title' => 'Activation', 'note' => 'Online, or offline by QR code or file', 'icon' => 'key', 'href' => $docs.'/activation/'],
             ]],
             ['heading' => 'Guides', 'links' => [
-                ['title' => 'Administrator Guide', 'note' => 'Every page of the web console', 'icon' => 'book'],
-                ['title' => 'How-to Guides', 'note' => 'PPPoE, VPN between sites, HA', 'icon' => 'steps'],
-                ['title' => 'Troubleshooting and FAQ', 'note' => 'Answers to common problems', 'icon' => 'help'],
+                ['title' => 'Administrator Guide', 'note' => 'Every page of the web console', 'icon' => 'book', 'href' => $docs.'/admin/'],
+                ['title' => 'How-to Guides', 'note' => 'PPPoE, VPN between sites, HA', 'icon' => 'steps', 'href' => $docs.'/how-to/'],
+                ['title' => 'Troubleshooting and FAQ', 'note' => 'Answers to common problems', 'icon' => 'help', 'href' => $docs.'/help/'],
             ]],
             ['heading' => 'Reference', 'links' => [
-                ['title' => 'CLI Reference', 'note' => 'Every command, with examples', 'icon' => 'terminal'],
-                ['title' => 'Release Notes', 'note' => 'What changed in each version', 'icon' => 'notes'],
+                ['title' => 'CLI Reference', 'note' => 'Every command, with examples', 'icon' => 'terminal', 'href' => $docs.'/cli/'],
+                ['title' => 'Release Notes', 'note' => 'What changed in each version', 'icon' => 'notes', 'href' => $docs.'/releases/'],
             ]],
             ['heading' => 'Product literature', 'links' => [
-                ['title' => 'Datasheets', 'note' => 'Specifications of each model, PDF', 'icon' => 'file'],
-                ['title' => 'Brochures', 'note' => 'HibraOS in a few pages, PDF', 'icon' => 'book'],
-                ['title' => 'Whitepapers', 'note' => 'How HibraOS works, in depth', 'icon' => 'notes'],
+                ['title' => 'Datasheets', 'note' => 'Specifications of each model, PDF', 'icon' => 'file', 'href' => $docs.'/datasheets/'],
+                ['title' => 'Brochures', 'note' => 'HibraOS in a few pages, PDF', 'icon' => 'book', 'href' => $docs.'/brochures/'],
+                ['title' => 'Whitepapers', 'note' => 'How HibraOS works, in depth', 'icon' => 'notes', 'href' => $docs.'/whitepapers/'],
             ]],
         ],
     ],
@@ -68,16 +72,16 @@ return [
         'intro' => 'Automate and integrate HibraOS through its API, command line and standard protocols.',
         'groups' => [
             ['heading' => 'API', 'links' => [
-                ['title' => 'API Overview', 'note' => 'Keys, limits and responses', 'icon' => 'code'],
-                ['title' => 'API Reference', 'note' => 'Every endpoint by section', 'icon' => 'braces'],
-                ['title' => 'API Changelog', 'note' => 'Changes between versions', 'icon' => 'history'],
+                ['title' => 'API Overview', 'note' => 'Keys, limits and responses', 'icon' => 'code', 'href' => $docs.'/api/'],
+                ['title' => 'API Reference', 'note' => 'Every endpoint by section', 'icon' => 'braces', 'href' => $docs.'/api/every-endpoint/'],
+                ['title' => 'API Changelog', 'note' => 'Changes between versions', 'icon' => 'history', 'href' => $docs.'/api/changes-between-versions/'],
             ]],
             ['heading' => 'Automation', 'links' => [
-                ['title' => 'CLI Automation', 'note' => 'SSH, scripts and JSON output', 'icon' => 'terminal'],
-                ['title' => 'Integrations', 'note' => 'Syslog, SNMP, IPFIX, webhooks', 'icon' => 'plug'],
+                ['title' => 'CLI Automation', 'note' => 'SSH, scripts and JSON output', 'icon' => 'terminal', 'href' => $docs.'/cli/filter-what-you-see/'],
+                ['title' => 'Integrations', 'note' => 'Syslog, SNMP, IPFIX, webhooks', 'icon' => 'plug', 'href' => $docs.'/integrations/'],
             ]],
             ['heading' => 'Extend', 'links' => [
-                ['title' => 'Plugins', 'note' => 'Build and sign a plugin', 'icon' => 'puzzle'],
+                ['title' => 'Plugins', 'note' => 'Build and sign a plugin', 'icon' => 'puzzle', 'href' => $docs.'/plugins/'],
             ]],
         ],
     ],
@@ -89,10 +93,10 @@ return [
             ['heading' => 'Installer', 'links' => [
                 ['title' => 'HibraOS ISO', 'note' => 'Latest version, with SHA-256', 'icon' => 'download'],
                 ['title' => 'Previous Versions', 'note' => 'Earlier releases', 'icon' => 'history'],
-                ['title' => 'System Requirements', 'note' => 'What a unit needs', 'icon' => 'cpu'],
+                ['title' => 'System Requirements', 'note' => 'What a unit needs', 'icon' => 'cpu', 'href' => $docs.'/getting-started/'],
             ]],
             ['heading' => 'Documents', 'links' => [
-                ['title' => 'Release Notes', 'note' => 'What changed in each version', 'icon' => 'notes'],
+                ['title' => 'Release Notes', 'note' => 'What changed in each version', 'icon' => 'notes', 'href' => $docs.'/releases/'],
             ]],
         ],
     ],
@@ -105,7 +109,7 @@ return [
                 ['title' => 'Warranty and RMA', 'note' => 'Repairs and replacements', 'icon' => 'tool'],
             ]],
             ['heading' => 'Licence', 'links' => [
-                ['title' => 'Licence and Activation', 'note' => 'Check status, activate offline', 'icon' => 'key'],
+                ['title' => 'Licence and Activation', 'note' => 'Check status, activate offline', 'icon' => 'key', 'href' => $docs.'/activation/'],
             ]],
             ['heading' => 'Security', 'links' => [
                 ['title' => 'Security Advisories', 'note' => 'Fixes and notices', 'icon' => 'alert'],

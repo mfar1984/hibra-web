@@ -41,4 +41,9 @@ return [
         'key' => env('PORTAL_API_KEY'),
     ],
 
+    // The documentation, a site of its own.
+    'docs' => [
+        'url' => rtrim(env('DOCS_URL', 'https://docs.hibra.org'), '/'),
+    ],
+
 ];
