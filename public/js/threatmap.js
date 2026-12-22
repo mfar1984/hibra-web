@@ -1,5 +1,5 @@
 // Threat Map: lines travel from each country that attacks came from to the HibraOS mark,
-// where they stop. The map file is the one the Partner Locator draws with.
+// where they stop. The mark stands for all firewalls and is no place on the map. The map file is the one the Partner Locator draws with.
 (() => {
 	const box = document.getElementById('threat-map'), dataEl = document.getElementById('threat-map-data');
 	if (!box || !dataEl) return;
@@ -24,15 +24,16 @@
 		}
 		for (const [c, p] of Object.entries(AT)) at[c] = [X(p[0]), Y(p[1])];
 		const from = list.filter((c) => at[c.c] && c.n > 0), max = Math.max(1, ...from.map((c) => c.n));
-		const T = [500, 418];
-		let s = `<svg viewBox="0 0 1000 452"><path class="tm-land" d="${d}"/>`;
+		const T = [500, 450];
+		let s = `<svg viewBox="0 0 1000 494"><path class="tm-land" d="${d}"/>`;
 		from.forEach((c, i) => {
 			const [x, y] = at[c.c], p = `M${x.toFixed(1)} ${y.toFixed(1)} Q${((x + T[0]) / 2).toFixed(1)} ${(Math.min(y, T[1]) - 90 - Math.abs(x - T[0]) * 0.12).toFixed(1)} ${T[0]} ${T[1]}`;
 			s += `<path class="tm-arc" d="${p}"/>`;
 			if (!still) s += `<circle r="${(1.6 + 2.4 * Math.sqrt(c.n / max)).toFixed(1)}" class="tm-dot"><animateMotion dur="${2.2 + (i % 5) * 0.5}s" begin="${(i * 0.31).toFixed(2)}s" repeatCount="indefinite" path="${p}"/></circle>`;
 			s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" class="tm-dot"><title>${esc(label[c.c] || c.c)}: ${c.n.toLocaleString('en')}</title></circle>`;
 		});
-		s += `<circle cx="500" cy="418" r="15" class="tm-mark"/><circle cx="500" cy="418" r="15" class="tm-ring"/><text x="524" y="423" class="tm-text">Firewalls running HibraOS</text></svg>`;
+		// The mark is not a place: where the firewalls are is never shown. It sits under the map, past a line.
+		s += `<line x1="60" y1="412" x2="940" y2="412" class="tm-edge"/><circle cx="500" cy="450" r="15" class="tm-mark"/><circle cx="500" cy="450" r="15" class="tm-ring"/><text x="500" y="486" text-anchor="middle" class="tm-text">Stopped here by HibraOS firewalls, wherever they are</text></svg>`;
 		box.innerHTML = s;
 	}).catch(() => { box.hidden = true; });
 })();

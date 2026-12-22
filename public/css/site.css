@@ -580,6 +580,7 @@
 .tm-mark { fill: #0b2259; stroke: #fff; }
 .tm-ring { fill: none; stroke: #fff; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: tm-ring 2.4s ease-out infinite; }
 .tm-text { fill: #e8efff; font-size: 12px; }
+.tm-edge { stroke: #ffffff2e; stroke-width: 1; stroke-dasharray: 2 6; }
 @keyframes tm-dash { to { stroke-dashoffset: -18; } }
 @keyframes tm-ring { from { transform: scale(1); opacity: .9; } to { transform: scale(2.1); opacity: 0; } }
 .tm-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 12px; }
