@@ -26,6 +26,12 @@ class Portal
         return self::ask('portal.partners', '/api/v1/partners', 'partners');
     }
 
+    // What the Threat Map shows, or null when the portal did not answer.
+    public static function threatMap(): ?array
+    {
+        return self::ask('portal.threat-map', '/api/v1/threat-map', 'map');
+    }
+
     // The four levels with one line each: what the level gives as the admin wrote it,
     // otherwise what it needs, otherwise plain wording.
     public static function ladder(): array

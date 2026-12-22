@@ -5,6 +5,7 @@ use App\Http\Controllers\PartnerController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
+Route::get('/threat-map', [\App\Http\Controllers\ThreatMapController::class, 'show'])->name('threat-map');
 
 Route::get('/partner/apply', [PartnerApplicationController::class, 'show'])->name('partner.apply');
 Route::post('/partner/apply', [PartnerApplicationController::class, 'store'])->middleware('throttle:5,10');
