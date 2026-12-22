@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Cache;
 
 // The Threat Map: attacks from the internet that firewalls reported in the last seven days,
 // after their administrators agreed to share them. The figures come from the portal; this
-// site keeps nothing of its own, and no firewall or customer appears.
+// site keeps nothing of its own, and of a firewall only the country it is in appears.
 class ThreatMapController extends Controller
 {
     public const KINDS = ['scan' => 'Port scan', 'bruteforce' => 'Password guessing', 'attack' => 'Attack', 'malware' => 'Malware', 'other' => 'Known bad address'];
@@ -38,8 +38,10 @@ class ThreatMapController extends Controller
                 'what' => (self::KINDS[$r['kind'] ?? ''] ?? 'Attack').(empty($r['port']) ? '' : ', port '.(int) $r['port']),
                 'hits' => (int) ($r['hits'] ?? 0),
             ], array_slice($map['recent'] ?? [], 0, 5)),
-            // For the drawing: the countries with their share, nothing else.
-            'drawn' => array_map(fn ($r) => ['c' => (string) ($r['key'] ?? ''), 'n' => (int) ($r['hits'] ?? 0)], array_slice($map['countries'] ?? [], 0, 30)),
+            'targets' => $bars($map['targets'] ?? [], $name, 5),
+            // For the drawing: from which country to which, and how much. Nothing else.
+            'drawn' => array_map(fn ($r) => ['f' => (string) ($r['from'] ?? ''), 't' => (string) ($r['to'] ?? ''), 'n' => (int) ($r['hits'] ?? 0)],
+                array_slice($map['flows'] ?? array_map(fn ($c) => ['from' => $c['key'] ?? '', 'to' => '??', 'hits' => $c['hits'] ?? 0], $map['countries'] ?? []), 0, 40)),
         ]);
     }
 

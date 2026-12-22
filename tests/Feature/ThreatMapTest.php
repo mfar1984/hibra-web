@@ -22,11 +22,13 @@ class ThreatMapTest extends TestCase
             'countries' => [['key' => 'CN', 'hits' => 9000, 'sources' => 50], ['key' => '??', 'hits' => 10, 'sources' => 1]],
             'kinds' => [['key' => 'scan', 'hits' => 8000, 'sources' => 40], ['key' => 'bruteforce', 'hits' => 4345, 'sources' => 50]],
             'ports' => [['key' => '22', 'hits' => 7000, 'sources' => 30]],
+            'targets' => [['key' => 'MY', 'hits' => 9010, 'sources' => 51]],
+            'flows' => [['from' => 'CN', 'to' => 'MY', 'hits' => 9000], ['from' => '??', 'to' => 'MY', 'hits' => 10]],
             'recent' => [['at' => now()->subMinutes(5)->toIso8601String(), 'country' => 'CN', 'kind' => 'scan', 'port' => 22, 'hits' => 40, 'source' => '8.8.x.x']],
         ]])]);
         $this->get('/threat-map')->assertOk()->assertSee('12,345')->assertSee('678')->assertSee('China')->assertSee('Unknown')
             ->assertSee('Port scan')->assertSee('Password guessing')->assertSee('22  SSH')->assertSee('Port scan, port 22')
-            ->assertSee('"c":"CN"', false)->assertDontSee('8.8.x.x');
+            ->assertSee('"f":"CN","t":"MY"', false)->assertSee('Where they were stopped')->assertSee('Malaysia')->assertDontSee('8.8.x.x');
         $this->get('/')->assertOk()->assertSee('/threat-map');
     }
 

@@ -20,7 +20,7 @@
             </dl>
         @endif
 
-        {{-- The drawing: lines travel from each country to the HibraOS mark and stop there.
+        {{-- The drawing: lines travel from each country to the countries where firewalls stopped them.
              threatmap.js draws it; without JavaScript the lists below say the same. --}}
         <div class="tm-map" id="threat-map" aria-hidden="true"></div>
         <script type="application/json" id="threat-map-data">@json($drawn)</script>
@@ -32,6 +32,10 @@
                 <div>
                     <h2>Where they came from</h2>
                     <ul class="tm-bars">@foreach ($countries as $b)<li><span>{{ $b['label'] }}</span><i style="width: {{ $b['width'] }}%"></i><em>{{ number_format($b['hits']) }}</em></li>@endforeach</ul>
+                    @if ($targets)
+                        <h2 class="tm-next">Where they were stopped</h2>
+                        <ul class="tm-bars">@foreach ($targets as $b)<li><span>{{ $b['label'] }}</span><i class="tm-to" style="width: {{ $b['width'] }}%"></i><em>{{ number_format($b['hits']) }}</em></li>@endforeach</ul>
+                    @endif
                 </div>
                 <div>
                     <h2>Kind of attack</h2>
@@ -48,7 +52,7 @@
             </div>
         @endif
 
-        <p class="tm-note">Reported by firewalls whose administrators chose to share. A firewall shares nothing until its administrator reads what is sent and agrees; no firewall and no customer is shown here. Updated every ten minutes.</p>
+        <p class="tm-note">Reported by firewalls whose administrators chose to share. A firewall shares nothing until its administrator reads what is sent and agrees; of a firewall only its country is shown here, never its owner or address. Updated every ten minutes.</p>
     </div>
 </section>
 @push('scripts')<script src="{{ asset('js/threatmap.js') }}?v={{ filemtime(public_path('js/threatmap.js')) }}" defer></script>@endpush
